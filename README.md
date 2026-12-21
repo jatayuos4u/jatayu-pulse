@@ -1,6 +1,6 @@
-# Jatayu Pulse v1.0.1 Stable
+# Jatayu Pulse v1.0.2 Stable
 
-Native, read-only system monitor for **JatayuOS Udaan 1.0**, **Debian 13 (Trixie)**, and **KDE Plasma 6**.
+Native, read-only system monitor for **JatayuOS 2.0 (Suvarna)**, **JatayuOS Udaan 1.0**, **Debian 13 (Trixie)**, and **KDE Plasma 6**.
 
 **Maintainer:** Anup Kumar Yadav <contact@jatayuos.in>  
 **Website:** https://jatayuos.in  
@@ -8,15 +8,15 @@ Native, read-only system monitor for **JatayuOS Udaan 1.0**, **Debian 13 (Trixie
 
 ## Download and install (Debian 13 / JatayuOS, AMD64)
 
-**[Download Jatayu Pulse v1.0.1 Stable (.deb)](https://github.com/jatayuos4u/jatayu-pulse/releases/download/v1.0.1/jatayu-system-monitor_1.0.1-1_amd64.deb)**
+**[Download Jatayu Pulse v1.0.2 Stable (.deb)](https://github.com/jatayuos4u/jatayu-pulse/releases/download/v1.0.2/jatayu-system-monitor_1.0.2-1_amd64.deb)**
 
-[Official v1.0.1 release](https://github.com/jatayuos4u/jatayu-pulse/releases/tag/v1.0.1) · [SHA256 checksums](https://github.com/jatayuos4u/jatayu-pulse/releases/download/v1.0.1/SHA256SUMS)
+[Official v1.0.2 release](https://github.com/jatayuos4u/jatayu-pulse/releases/tag/v1.0.2) · [SHA256 checksums](https://github.com/jatayuos4u/jatayu-pulse/releases/download/v1.0.2/SHA256SUMS)
 
 Open a terminal and run:
 
 ```bash
-wget https://github.com/jatayuos4u/jatayu-pulse/releases/download/v1.0.1/jatayu-system-monitor_1.0.1-1_amd64.deb
-sudo apt install ./jatayu-system-monitor_1.0.1-1_amd64.deb
+wget https://github.com/jatayuos4u/jatayu-pulse/releases/download/v1.0.2/jatayu-system-monitor_1.0.2-1_amd64.deb
+sudo apt install ./jatayu-system-monitor_1.0.2-1_amd64.deb
 ```
 
 Open **Jatayu Pulse** from the KDE application launcher, or run:
@@ -31,9 +31,9 @@ Verify your installed version:
 dpkg-query -W -f='${Status} ${Version}\n' jatayu-system-monitor
 ```
 
-Expected: `install ok installed 1.0.1-1`.
+Expected: `install ok installed 1.0.2-1`.
 
-The same APT installation command upgrades earlier versions, including v0.9.0, v1.0.0 RC1, and v1.0.0 Stable. **This package supports x86-64 (amd64); it is not an ARM package.**
+The same APT installation command upgrades earlier versions, including v0.9.0, v1.0.0 RC1, v1.0.0 Stable, and v1.0.1. **This package supports x86-64 (amd64); it is not an ARM package.**
 
 ## Features
 
@@ -43,6 +43,7 @@ The same APT installation command upgrades earlier versions, including v0.9.0, v
 - Storage devices, partitions, and mount information
 - Network interface monitoring
 - System details, persistent settings, and About page
+- Distribution branding read dynamically from the installed operating system
 
 Hardware sensors and storage-health data depend on the hardware and permissions; unavailable SMART readings are not fabricated. Jatayu Pulse is intended to run as a normal user, not root.
 
@@ -64,7 +65,7 @@ ctest --test-dir build --output-on-failure
 ./build/jatayu-system-monitor
 ```
 
-For a reproducible version checkout, run `git checkout v1.0.1` before building.
+For a reproducible version checkout, run `git checkout v1.0.2` before building.
 
 ## Build the Debian package
 
@@ -73,18 +74,18 @@ export JATAYU_MAINTAINER_EMAIL=contact@jatayuos.in
 ./packaging/build-deb.sh
 ```
 
-The packaging script performs a clean build and runs four automated tests. Expected AMD64 output: `jatayu-system-monitor_1.0.1-1_amd64.deb`.
+The packaging script performs a clean build and runs five automated test targets. Expected AMD64 output: `jatayu-system-monitor_1.0.2-1_amd64.deb`.
 
 ## Upgrade and verify
 
 ```bash
-sudo apt install ./jatayu-system-monitor_1.0.1-1_amd64.deb
+sudo apt install ./jatayu-system-monitor_1.0.2-1_amd64.deb
 dpkg -s jatayu-system-monitor | grep -E 'Status:|Version:'
 ldd /usr/bin/jatayu-system-monitor | grep 'not found' || true
 jatayu-system-monitor
 ```
 
-Expected package version: `1.0.1-1`. Check the KDE launcher, icons, dashboard, disk/process/thermal pages, refresh settings, and live metrics. For JatayuOS ISO integration, also test on a fresh Debian 13 KDE Plasma 6 installation.
+Expected package version: `1.0.2-1`. Check the KDE launcher, icons, dashboard, disk/process/thermal pages, refresh settings, and live metrics. For JatayuOS ISO integration, also test on a fresh Debian 13 KDE Plasma 6 installation.
 
 ## Security
 
@@ -92,7 +93,7 @@ Please report suspected vulnerabilities privately using the instructions in [SEC
 
 ## Source code and releases
 
-- [Latest stable release (v1.0.1)](https://github.com/jatayuos4u/jatayu-pulse/releases/tag/v1.0.1)
+- [Latest stable release (v1.0.2)](https://github.com/jatayuos4u/jatayu-pulse/releases/tag/v1.0.2)
 - [Previous releases](https://github.com/jatayuos4u/jatayu-pulse/releases)
 - [Source repository](https://github.com/jatayuos4u/jatayu-pulse)
 - [Automated build and test results](https://github.com/jatayuos4u/jatayu-pulse/actions)

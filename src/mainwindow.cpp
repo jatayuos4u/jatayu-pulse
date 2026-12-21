@@ -3,6 +3,7 @@
 #include "thermal.h"
 #include "networkrate.h"
 #include "monitorhealth.h"
+#include "osidentity.h"
 #include <KLocalizedString>
 #include <QWidget>
 #include <QVBoxLayout>
@@ -171,8 +172,8 @@ MainWindow::MainWindow(QWidget *parent):QMainWindow(parent) {
  const QStringList names={i18n("Dashboard"),i18n("Performance"),i18n("Processes"),i18n("Temperatures"),i18n("Storage & Disks"),i18n("Network"),i18n("System Info"),i18n("Settings"),i18n("About")};
  const QStringList icons={"⌂  ","▥  ","☷  ","♧  ","▱  ","◉  ","▣  ","⚙  ","ⓘ  "};
  for(int i=0;i<names.size();++i){auto *b=new QPushButton(icons[i]+names[i]);b->setProperty("nav",true);b->setCursor(Qt::PointingHandCursor);sv->addWidget(b);navButtons_.append(b);connect(b,&QPushButton::clicked,this,[this,i]{selectPage(i);});}
- sv->addStretch();auto *osBrand=label("JatayuOS Udaan 1.0","eyebrow");osBrand->setWordWrap(true);
- sv->addWidget(osBrand);sv->addWidget(label("Debian 13 (Trixie)","muted"));outer->addWidget(side);
+ sv->addStretch();const auto os=OsIdentity::current();auto *osBrand=label(os.name,"eyebrow");osBrand->setTextFormat(Qt::PlainText);osBrand->setWordWrap(true);
+ sv->addWidget(osBrand);auto *osDetail=label(os.detail,"muted");osDetail->setTextFormat(Qt::PlainText);osDetail->setWordWrap(true);sv->addWidget(osDetail);outer->addWidget(side);
  pages_=new QStackedWidget;outer->addWidget(pages_,1);
  // Dashboard: compact resource strip, prominent live charts and hardware section.
  QVBoxLayout *dv;auto *dashboard=page(dv,i18n("System Dashboard"),i18n("Real-time system performance, temperature and hardware health"));
@@ -315,7 +316,7 @@ MainWindow::MainWindow(QWidget *parent):QMainWindow(parent) {
  auto *val=label(rows[i].second);val->setWordWrap(true);val->setTextInteractionFlags(Qt::TextSelectableByMouse);val->setStyleSheet("font-size:14px;font-weight:600;color:#f1f7ff;");v->addWidget(key);v->addWidget(val);grid->addWidget(cell,row,col);}
  grid->setColumnStretch(0,1);grid->setColumnStretch(1,1);layout->addLayout(grid);infoV->addWidget(frame);};
  const auto memSnapshot=Metrics::readMemory();
- section(i18n("OPERATING SYSTEM"),{{"Distribution",QSysInfo::prettyProductName()},{"Kernel",QSysInfo::kernelVersion()},{"Architecture",QSysInfo::currentCpuArchitecture()},{"Hostname",QSysInfo::machineHostName()},{"Qt runtime",QString::fromLatin1(qVersion())},{"Desktop session",qEnvironmentVariable("XDG_CURRENT_DESKTOP","Unknown")},{"Display server",qEnvironmentVariable("XDG_SESSION_TYPE","Unknown")}});
+ section(i18n("OPERATING SYSTEM"),{{"Distribution",OsIdentity::current().name},{"Kernel",QSysInfo::kernelVersion()},{"Architecture",QSysInfo::currentCpuArchitecture()},{"Hostname",QSysInfo::machineHostName()},{"Qt runtime",QString::fromLatin1(qVersion())},{"Desktop session",qEnvironmentVariable("XDG_CURRENT_DESKTOP","Unknown")},{"Display server",qEnvironmentVariable("XDG_SESSION_TYPE","Unknown")}});
  section(i18n("PROCESSOR & MEMORY"),{{"CPU model",cpuModel()},{"Logical processors",QString::number(QThread::idealThreadCount())},{"Installed RAM (reported)",QString::number(memSnapshot.totalKiB/1048576.0,'f',2)+" GiB"},{"Swap",QString::number(memSnapshot.swapTotalKiB/1048576.0,'f',2)+" GiB"}});
  section(i18n("HARDWARE / FIRMWARE"),{{"System manufacturer",sysDmi("sys_vendor")},{"System model",sysDmi("product_name")},{"Board manufacturer",sysDmi("board_vendor")},{"Motherboard",sysDmi("board_name")},{"BIOS vendor",sysDmi("bios_vendor")},{"BIOS version",sysDmi("bios_version")}});
  infoV->addStretch();infoScroll->setWidget(infoBody);iv->addWidget(infoScroll,1);pages_->addWidget(info);
@@ -333,8 +334,8 @@ MainWindow::MainWindow(QWidget *parent):QMainWindow(parent) {
  QVBoxLayout *aboutLayout;auto *about=page(aboutLayout,i18n("About Jatayu Pulse"),i18n("A native system monitoring application built for JatayuOS"));
  QVBoxLayout *aboutPanelLayout;auto *aboutPanel=panel(aboutPanelLayout);
  auto *hero=new QHBoxLayout;auto *heroIcon=new QLabel;heroIcon->setPixmap(windowIcon().pixmap(QSize(72,72)));hero->addWidget(heroIcon);auto *heroText=new QVBoxLayout;heroText->addWidget(label("Jatayu Pulse","value"));heroText->addWidget(label("Native monitoring for JatayuOS","muted"));hero->addLayout(heroText);hero->addStretch();aboutPanelLayout->addLayout(hero);aboutPanelLayout->addWidget(detailLine("Creator","Anup Kumar Yadav"));
- aboutPanelLayout->addWidget(detailLine("Version","1.0.1 — Security maintenance"));
- aboutPanelLayout->addWidget(detailLine("Platform","JatayuOS Udaan · Debian 13 · KDE Plasma 6"));
+ aboutPanelLayout->addWidget(detailLine("Version",QStringLiteral(JATAYU_APP_VERSION)));
+ aboutPanelLayout->addWidget(detailLine("Platform",OsIdentity::current().platform()));
  aboutPanelLayout->addWidget(detailLine("Technology","C++17 · Qt 6 Widgets · KDE Frameworks 6"));
  aboutPanelLayout->addWidget(detailLine("License","GNU General Public License v3.0 or later (GPL-3.0-or-later)"));
  aboutPanelLayout->addWidget(detailLine("Purpose","Read-only CPU, memory, process, thermal, network and storage monitoring"));
