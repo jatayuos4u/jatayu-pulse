@@ -1,31 +1,17 @@
-# Jatayu Pulse v1.0.0 Stable
+# Jatayu Pulse v1.0.2
 
-The first stable Jatayu Pulse release is a native, read-only system monitor for **JatayuOS Udaan 1.0**, **Debian 13 (Trixie)**, and **KDE Plasma 6**.
+Maintenance update for JatayuOS 2.0 (Suvarna) and Debian 13.
 
-## Highlights
+- Read the operating system display name through Qt's system information API.
+- Show consistent distribution information in the sidebar, System Information and About.
+- Derive the About application version from the build version.
+- Retain compatibility with Udaan, and avoid assigning a Debian base to unrelated distributions.
+- Add automated OS identity regression tests for Suvarna, Udaan, other distributions, future Debian bases and missing metadata.
 
-- Real-time CPU and RAM metrics and history graphs
-- Process monitoring
-- Thermal sensors and hardware-health indications
-- Storage and partition overview, including mounted/unmounted partitions
-- Network activity and interface monitoring
-- System information and persistent settings
-- JatayuOS-native desktop launcher and application icon
+The existing read-only monitoring, layout, and launcher are unchanged.
 
-## Installation (AMD64)
+Package: `jatayu-system-monitor_1.0.2-1_amd64.deb`. The Debian 13 GitHub Actions build runs five automated test targets and produces the package and SHA256SUMS. The stable release is published only on a version tag.
 
-Download `jatayu-system-monitor_1.0.0-1_amd64.deb` from the GitHub release and run:
-
-```bash
-sudo apt install ./jatayu-system-monitor_1.0.0-1_amd64.deb
-```
-
-## Verification
-
-The release workflow builds on Debian 13, runs the four included tests, validates package metadata, generates SHA256 checksums, and attaches the installable `.deb` to the GitHub Release.
-
-Hardware-specific thermal and SMART readings may be unavailable depending on device configuration and permissions.
-
-**Maintainer:** Anup Kumar Yadav <contact@jatayuos.in>  
-**Website:** https://jatayuos.in  
+**Maintainer:** Anup Kumar Yadav <contact@jatayuos.in>
+**Website:** https://jatayuos.in
 **License:** GPL-3.0-or-later
