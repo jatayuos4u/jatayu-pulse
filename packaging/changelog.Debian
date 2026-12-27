@@ -1,0 +1,23 @@
+jatayu-system-monitor (1.0.3-1) stable; urgency=medium
+
+  * Add Open Task Manager to the read-only Processes page using KDE System Monitor.
+  * Display process memory with one decimal place while retaining numeric sorting.
+  * Add process display tests and recommend the native KDE system monitor.
+
+ -- Anup Kumar Yadav <contact@jatayuos.in>  Sun, 27 Dec 2026 20:00:00 +0530
+
+jatayu-system-monitor (1.0.2-1) stable; urgency=medium
+
+  * Detect distribution branding dynamically and report the actual application version.
+  * Add OS identity regression tests for Suvarna, Udaan and other distributions.
+
+ -- Anup Kumar Yadav <contact@jatayuos.in>  Mon, 21 Dec 2026 09:30:00 +0530
+
+jatayu-system-monitor (1.0.0-1) stable; urgency=medium
+
+  * Release Jatayu Pulse 1.0.0 stable for Debian 13 and KDE Plasma 6.
+  * Retain tested read-only monitoring and four automated test targets.
+  * Correct embedded icon usage and use simplified application title.
+  * Ship GPL-3.0-or-later license and standard Debian package permissions.
+
+ -- Anup Kumar Yadav <contact@jatayuos.in>  Mon, 16 Nov 2026 12:00:00 +0530
