@@ -1,17 +1,10 @@
-# Jatayu Pulse v1.0.2
+# Jatayu Pulse v1.0.3 — Suvarna Build 8
 
-Maintenance update for JatayuOS 2.0 (Suvarna) and Debian 13.
+- Open Task Manager launches the native KDE System Monitor from the Processes page.
+- Pulse remains a read-only, unprivileged monitoring application.
+- Process RAM values display one decimal place, with numeric sorting retained.
+- Missing KDE System Monitor is reported rather than silently ignored.
+- Debian 13 Stable and its native Qt and KDE Frameworks remain the build target.
 
-- Read the operating system display name through Qt's system information API.
-- Show consistent distribution information in the sidebar, System Information and About.
-- Derive the About application version from the build version.
-- Retain compatibility with Udaan, and avoid assigning a Debian base to unrelated distributions.
-- Add automated OS identity regression tests for Suvarna, Udaan, other distributions, future Debian bases and missing metadata.
-
-The existing read-only monitoring, layout, and launcher are unchanged.
-
-Package: `jatayu-system-monitor_1.0.2-1_amd64.deb`. The Debian 13 GitHub Actions build runs five automated test targets and produces the package and SHA256SUMS. The stable release is published only on a version tag.
-
-**Maintainer:** Anup Kumar Yadav <contact@jatayuos.in>
-**Website:** https://jatayuos.in
-**License:** GPL-3.0-or-later
+Package: `jatayu-system-monitor_1.0.3-1_amd64.deb`.
+The existing stable release stays at v1.0.2 until the candidate is tested.

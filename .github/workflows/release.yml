@@ -21,7 +21,7 @@ jobs:
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             ca-certificates git build-essential cmake ninja-build \
             qt6-base-dev libkf6coreaddons-dev libkf6i18n-dev \
-            dpkg-dev libgl1-mesa-dev libxkbcommon-dev
+            dpkg-dev libgl1-mesa-dev libxkbcommon-dev gzip
 
       - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -33,6 +33,29 @@ jobs:
           bash packaging/build-deb.sh
           dpkg-deb --info ./*.deb
           sha256sum ./*.deb > SHA256SUMS
+
+      - name: Verify installed package and GUI startup
+        shell: bash
+        run: |
+          set -euo pipefail
+          packages=(jatayu-system-monitor_*.deb)
+          test "${#packages[@]}" -eq 1
+          test "$(dpkg-deb -f "${packages[0]}" Package)" = jatayu-system-monitor
+          test "$(dpkg-deb -f "${packages[0]}" Architecture)" = amd64
+          if [[ "$GITHUB_REF_NAME" == suvarna-stage11-build8 || "$GITHUB_HEAD_REF" == suvarna-stage11-build8 ]]; then
+            test "$(dpkg-deb -f "${packages[0]}" Version)" = 1.0.3-1
+          fi
+          sha256sum --strict -c SHA256SUMS
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --no-remove "./${packages[0]}"
+          apt-get check
+          test -z "$(dpkg -V jatayu-system-monitor)"
+          home="$(mktemp -d)"
+          mkdir -m 700 "$home/runtime"
+          rc=0
+          HOME="$home" XDG_RUNTIME_DIR="$home/runtime" QT_QPA_PLATFORM=offscreen timeout 8s /usr/bin/jatayu-system-monitor > "$home/startup.log" 2>&1 || rc=$?
+          cat "$home/startup.log"
+          test "$rc" -eq 124
+          rm -rf "$home"
 
       - name: Upload validated package as build artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
