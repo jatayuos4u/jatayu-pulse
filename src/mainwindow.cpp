@@ -48,8 +48,18 @@
 #include <QIcon>
 #include <QPixmap>
 #include <QSignalBlocker>
+#include <QMessageBox>
+#include <QStyledItemDelegate>
+#include "processdisplay.h"
 
 namespace {
+class ProcessRamDelegate final : public QStyledItemDelegate {
+public:
+ using QStyledItemDelegate::QStyledItemDelegate;
+ QString displayText(const QVariant &value,const QLocale &locale) const override {
+   return formatProcessRam(value.toDouble(),locale);
+ }
+};
 QString friendlyDevice(const QString &raw){
  const auto name=raw.toLower();
  if(name.startsWith("coretemp"))return QStringLiteral("Intel CPU");
@@ -262,8 +272,18 @@ MainWindow::MainWindow(QWidget *parent):QMainWindow(parent) {
  pages_->addWidget(performance);
  // Processes
  QVBoxLayout *procv;auto *processes=page(procv,i18n("Process explorer"),i18n("Read-only table · sorted by resident memory (highest first)"));
+ auto *taskManager=new QPushButton(i18n("Open Task Manager"));
+ taskManager->setObjectName(QStringLiteral("openTaskManager"));
+ taskManager->setIcon(QIcon::fromTheme("utilities-system-monitor"));
+ taskManager->setToolTip(i18n("Open KDE System Monitor to manage or end applications"));
+ procv->addWidget(taskManager);
+ connect(taskManager,&QPushButton::clicked,this,[this]{
+   if(!QFileInfo("/usr/bin/plasma-systemmonitor").isExecutable() ||
+      !QProcess::startDetached("/usr/bin/plasma-systemmonitor",QStringList{}))
+     QMessageBox::information(this,i18n("Task Manager"),i18n("KDE System Monitor is unavailable or could not be opened."));
+ });
  processSearch_=new QLineEdit;processSearch_->setPlaceholderText(i18n("Filter processes by name or PID…"));procv->addWidget(processSearch_);
- processTable_=new QTableWidget(0,3);processTable_->setHorizontalHeaderLabels({i18n("PID"),i18n("Process"),i18n("RAM (MiB)")});setupTable(processTable_);processTable_->setSortingEnabled(false);
+ processTable_=new QTableWidget(0,3);processTable_->setHorizontalHeaderLabels({i18n("PID"),i18n("Process"),i18n("RAM (MiB)")});setupTable(processTable_);processTable_->setItemDelegateForColumn(2,new ProcessRamDelegate(processTable_));processTable_->setSortingEnabled(false);
  processTable_->horizontalHeader()->setSectionResizeMode(0,QHeaderView::Fixed);processTable_->setColumnWidth(0,105);processTable_->horizontalHeader()->setSectionResizeMode(1,QHeaderView::Stretch);processTable_->horizontalHeader()->setSectionResizeMode(2,QHeaderView::Fixed);processTable_->setColumnWidth(2,135);procv->addWidget(processTable_,1);pages_->addWidget(processes);
  processTable_->setSortingEnabled(true);processTable_->sortItems(2,Qt::DescendingOrder);
  connect(processTable_->horizontalHeader(),&QHeaderView::sortIndicatorChanged,this,[this](int column,Qt::SortOrder order){
