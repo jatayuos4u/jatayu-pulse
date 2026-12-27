@@ -7,4 +7,4 @@
 - Debian 13 Stable and its native Qt and KDE Frameworks remain the build target.
 
 Package: `jatayu-system-monitor_1.0.3-1_amd64.deb`.
-The existing stable release stays at v1.0.2 until the candidate is tested.
+Verified by Debian 13 CI and the maintainer's virtual machine test.
