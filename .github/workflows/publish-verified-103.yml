@@ -1,0 +1,36 @@
+name: Publish verified Pulse 1.0.3
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-verified-103.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'jatayuos4u/jatayu-pulse'
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Publish the exact maintainer-tested package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GH_REPO/actions/runs/52125290780 --jq .conclusion)" = success
+          test "$(gh api repos/$GH_REPO/actions/runs/52125290780 --jq .head_sha)" = 50b7a3c14db050ad04d03aca4f2e32948b99fbcd
+          if gh release view v1.0.3 >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to replace assets.'
+            exit 0
+          fi
+          gh run download 52125290780 --name jatayu-debian-package
+          sha256sum --strict -c SHA256SUMS
+          package=jatayu-system-monitor_1.0.3-1_amd64.deb
+          test "$(dpkg-deb -f "$package" Package)" = jatayu-system-monitor
+          test "$(dpkg-deb -f "$package" Version)" = 1.0.3-1
+          test "$(dpkg-deb -f "$package" Architecture)" = amd64
+          gh release create v1.0.3 "$package" SHA256SUMS \
+            --target "$GITHUB_SHA" \
+            --title "Jatayu Pulse 1.0.3 Stable" \
+            --notes "Verified Debian 13 AMD64 build; maintainer-tested Stage 11 artifact from Actions run 52125290780. Native KDE Task Manager launch and one-decimal process memory display."
