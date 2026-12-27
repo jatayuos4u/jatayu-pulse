@@ -1,4 +1,4 @@
-# Jatayu Pulse v1.0.2 Stable
+# Jatayu Pulse — 1.0.3 candidate
 
 Native, read-only system monitor for **JatayuOS 2.0 (Suvarna)**, **JatayuOS Udaan 1.0**, **Debian 13 (Trixie)**, and **KDE Plasma 6**.
 
@@ -7,6 +7,8 @@ Native, read-only system monitor for **JatayuOS 2.0 (Suvarna)**, **JatayuOS Udaa
 **License:** GPL-3.0-or-later (see [COPYING](COPYING) and [LICENSE](LICENSE))
 
 ## Download and install (Debian 13 / JatayuOS, AMD64)
+
+The stable release is still **1.0.2**. For the 1.0.3 candidate, download the `jatayu-debian-package` artifact from the Stage 11 pull request's successful Actions run, verify `SHA256SUMS`, and install `jatayu-system-monitor_1.0.3-1_amd64.deb` in a test environment.
 
 **[Download Jatayu Pulse v1.0.2 Stable (.deb)](https://github.com/jatayuos4u/jatayu-pulse/releases/download/v1.0.2/jatayu-system-monitor_1.0.2-1_amd64.deb)**
 
@@ -38,7 +40,8 @@ The same APT installation command upgrades earlier versions, including v0.9.0, v
 ## Features
 
 - Live CPU and memory usage charts
-- Processes and system resource monitoring
+- Processes and system resource monitoring with one-decimal memory readings
+- Open Task Manager launches KDE System Monitor (recommended package: `plasma-systemmonitor`); Pulse remains read-only.
 - Hardware thermal sensors
 - Storage devices, partitions, and mount information
 - Network interface monitoring
@@ -74,7 +77,7 @@ export JATAYU_MAINTAINER_EMAIL=contact@jatayuos.in
 ./packaging/build-deb.sh
 ```
 
-The packaging script performs a clean build and runs five automated test targets. Expected AMD64 output: `jatayu-system-monitor_1.0.2-1_amd64.deb`.
+The packaging script performs a clean build and runs six automated test targets. Expected AMD64 output when building the candidate: `jatayu-system-monitor_1.0.3-1_amd64.deb`.
 
 ## Upgrade and verify
 
